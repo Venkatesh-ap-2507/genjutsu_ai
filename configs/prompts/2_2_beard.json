@@ -1,0 +1,220 @@
+{
+ "_note": "SAM 2 prompts for the man's visible cheek and beard in the back-view shot of '2 2.mp4', where no face can be detected. Label 1 = cheek/beard skin, 0 = his hair, his ear, the wall, his shirt, the woman. A second object (frames 332-337, prompted on 335) adds the moustache, chin and beard during the head turn (negatives on his eye, nose and brow). Overlapping shots are combined.",
+ "shots": [
+  {
+   "start": 320,
+   "end": 362,
+   "prompts": [
+    {
+     "frame": 320,
+     "points": [
+      [
+       830,
+       760
+      ],
+      [
+       850,
+       850
+      ],
+      [
+       820,
+       560
+      ],
+      [
+       900,
+       380
+      ],
+      [
+       880,
+       590
+      ],
+      [
+       740,
+       600
+      ],
+      [
+       950,
+       960
+      ],
+      [
+       650,
+       700
+      ]
+     ],
+     "labels": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "frame": 341,
+     "points": [
+      [
+       930,
+       700
+      ],
+      [
+       960,
+       760
+      ],
+      [
+       915,
+       560
+      ],
+      [
+       980,
+       330
+      ],
+      [
+       980,
+       500
+      ],
+      [
+       800,
+       500
+      ],
+      [
+       1000,
+       950
+      ]
+     ],
+     "labels": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "frame": 362,
+     "points": [
+      [
+       880,
+       700
+      ],
+      [
+       900,
+       800
+      ],
+      [
+       860,
+       580
+      ],
+      [
+       950,
+       400
+      ],
+      [
+       925,
+       570
+      ],
+      [
+       1000,
+       950
+      ],
+      [
+       700,
+       700
+      ]
+     ],
+     "labels": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "start": 332,
+   "end": 337,
+   "prompts": [
+    {
+     "frame": 335,
+     "points": [
+      [
+       900,
+       680
+      ],
+      [
+       790,
+       770
+      ],
+      [
+       830,
+       820
+      ],
+      [
+       870,
+       600
+      ],
+      [
+       860,
+       740
+      ],
+      [
+       720,
+       540
+      ],
+      [
+       740,
+       690
+      ],
+      [
+       700,
+       470
+      ],
+      [
+       850,
+       330
+      ],
+      [
+       1000,
+       450
+      ],
+      [
+       650,
+       850
+      ],
+      [
+       950,
+       920
+      ],
+      [
+       610,
+       520
+      ]
+     ],
+     "labels": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

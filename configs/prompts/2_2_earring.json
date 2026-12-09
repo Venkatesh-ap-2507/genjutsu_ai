@@ -1,0 +1,111 @@
+{
+ "_note": "SAM 2 prompts for the man's earring in '2 2.mp4' where his face is turned away or turning fast (the landmark-based earring removal cannot run there). The tracked earring is filled from the surrounding skin (--earring-masks). Label 1 = earring, 0 = his ear above it and the beard / cheek beside it. The back-view shot (320-362) is not tracked: there the earring is a few pixels and SAM 2 spreads onto the ear.",
+ "shots": [
+  {
+   "start": 0,
+   "end": 94,
+   "prompts": [
+    {
+     "frame": 70,
+     "points": [
+      [
+       1027,
+       305
+      ],
+      [
+       1027,
+       265
+      ],
+      [
+       1000,
+       330
+      ]
+     ],
+     "labels": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "frame": 94,
+     "points": [
+      [
+       995,
+       325
+      ],
+      [
+       995,
+       285
+      ],
+      [
+       965,
+       345
+      ]
+     ],
+     "labels": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "start": 193,
+   "end": 278,
+   "prompts": [
+    {
+     "frame": 193,
+     "points": [
+      [
+       745,
+       135
+      ],
+      [
+       745,
+       95
+      ],
+      [
+       715,
+       150
+      ]
+     ],
+     "labels": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "start": 330,
+   "end": 338,
+   "prompts": [
+    {
+     "frame": 335,
+     "points": [
+      [
+       1067,
+       560
+      ],
+      [
+       1067,
+       520
+      ],
+      [
+       1035,
+       575
+      ]
+     ],
+     "labels": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

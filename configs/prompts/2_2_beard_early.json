@@ -1,0 +1,10 @@
+{
+ "_note": "SAM 2 prompts for the man's beard in the over-the-shoulder shots of '2 2.mp4' (frames 0-94 and 193-278), where his face is turned away and cannot be swapped. Label 1 = beard / cheek, 0 = his ear, his hair, his shirt, the woman. Run with the same --out as 2_2_beard.json: overlapping shots are combined.",
+ "shots": [
+  {"start": 0, "end": 94, "prompts": [
+   {"frame": 70, "points": [[1000, 400], [1040, 460], [1060, 380], [930, 330], [1005, 230], [950, 150], [1000, 650], [720, 450]], "labels": [1, 1, 1, 1, 0, 0, 0, 0]},
+   {"frame": 94, "points": [[990, 400], [1040, 450], [1060, 370], [950, 330], [985, 260], [940, 150], [1000, 650], [720, 450]], "labels": [1, 1, 1, 1, 0, 0, 0, 0]}]},
+  {"start": 193, "end": 278, "prompts": [
+   {"frame": 193, "points": [[720, 200], [700, 280], [680, 120], [745, 120], [820, 600], [600, 200], [640, 450]], "labels": [1, 1, 1, 0, 0, 0, 0]}]}
+ ]
+}

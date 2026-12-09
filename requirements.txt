@@ -1,0 +1,26 @@
+# Tested on macOS (Apple M5, 16 GB), Python 3.12.0, 08/12/2026. Install into a virtual environment:
+#   python3.12 -m venv ../.venv && ../.venv/bin/pip install -r requirements.txt && ../.venv/bin/pip install -e . --no-deps
+# Also needs ffmpeg/ffprobe on PATH (brew install ffmpeg).
+
+# core pipeline
+numpy==2.5.5
+opencv-python==5.1.0.95
+PyYAML==6.0.4
+onnxruntime==1.32.0          # CPU and CoreML execution providers on macOS
+insightface==2.1             # SCRFD detector, ArcFace embedder (buffalo_l: non-commercial research licence)
+scipy==1.18.1
+scikit-image==0.26.0
+pillow==13.0.0
+
+# face parsing (SegFormer), SAM 2.1 mask tracking, face maps
+torch==2.15.0
+transformers==5.26.0
+safetensors==0.8.0
+
+# API service
+fastapi==0.165.2
+uvicorn==0.56.0
+python-multipart==0.0.34
+
+# tests
+pytest==9.2.0

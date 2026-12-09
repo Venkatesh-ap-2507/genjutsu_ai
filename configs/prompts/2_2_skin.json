@@ -1,0 +1,9 @@
+{
+ "_note": "SAM 2 prompts for the man's own visible skin (ear and the neck behind it) in the back-view shot of '2 2.mp4'. Used as the per-frame skin colour when his cheek beard is removed (--skin-masks). Label 1 = ear / neck skin, 0 = beard, hair, shirt.",
+ "shots": [
+  {"start": 320, "end": 362, "prompts": [
+   {"frame": 320, "points": [[895, 520], [905, 600], [990, 650], [830, 700], [880, 380], [950, 950]], "labels": [1, 1, 1, 0, 0, 0]},
+   {"frame": 341, "points": [[1030, 420], [1035, 500], [950, 620], [1000, 300], [1000, 950]], "labels": [1, 1, 0, 0, 0]},
+   {"frame": 362, "points": [[930, 580], [975, 700], [1020, 720], [880, 700], [950, 400], [1000, 950]], "labels": [1, 1, 1, 0, 0, 0]}]}
+ ]
+}

@@ -1,0 +1,70 @@
+# Pipeline configuration. Paths are relative to the project root.
+models_dir: models
+detection:
+  backend: scrfd
+  model_pack: buffalo_l     # insightface pack, non-commercial licence
+  min_confidence: 0.5
+  det_size: [640, 640]      # detector input size; larger finds smaller faces, slower
+  ctx_id: -1                # -1 = CPU / CoreML, 0+ = GPU index
+embedding:
+  backend: arcface
+swap:
+  backend: inswapper        # models/inswapper_128.onnx, non-commercial licence
+  pixel_boost: 1             # hyperswap: swap at k x 256 px (k sub-images, FaceFusion technique); auto = by face size
+  max_boost: 3              # upper limit for pixel_boost: auto (3 = 768 px)
+  faces: all                # all = every face, largest = main face only, match = one person (--target-face/--target-frame)
+  match_threshold: 0.4      # ArcFace cosine needed to count a face as the target person
+  keep_threshold: 0.2       # a face already tracked as the target stays matched above this
+  # backend: inswapper (network) | mesh (model-free: the photo's own pixels warped by landmark maths)
+  #          | hybrid (inswapper for shape/expression + the photo's fine detail added by the same maths)
+  detail:                   # hybrid only: photo detail added on top of the swapped face
+    sigma: 0.008            # detail scale (x face width); larger brings coarser structure such as smile lines
+    strength: 1.0           # 1.6 tested: contour ghosting
+    eye_weight: 0.35        # lower near eyes and lips so the actor's gaze and lip shapes stay clean
+    lip_weight: 0.3
+    nose_weight: 0.3        # in turned views the photo's frontal nose edge lands beside the real one (ghost)
+  keep_mouth: false         # hybrid only: keep the actor's lips and inner mouth (swap networks close open mouths)
+  shave:                    # hybrid only: remove the actor's beard when the reference is clean-shaven (--shave)
+    enabled: false
+    hair: 0.95              # share of the dark fine detail (hairs) removed; bright skin texture is kept
+    lift: 1.0               # share of the coarse beard darkness raised to the measured skin lightness
+    color: 0.6              # move towards the measured skin colour (beard is greyer than skin)
+    jaw_edge: 1.6           # lift of the old beard border along the jaw contour (wide black-hat)
+temporal:
+  landmark_smoothing: 0.6   # EMA factor, 0 = no smoothing, closer to 1 = smoother
+  min_iou: 0.3              # box overlap needed to treat a face as the same person as last frame
+  max_missing_frames: 5     # keep a face's track this many frames after losing it
+blending:
+  method: feather           # feather (implemented) or poisson (not yet)
+  detail_match: true        # raise the face's fine-detail bands to the measured sharpness (blending/sharpness.py)
+  detail_max_gain: 3.0      # never boost a band more than this
+  detail_target_photo: true # target = max(footage, reference photo at the same face size), per band
+restoration:                # GFPGAN v1.4, run tools/export_gfpgan_onnx.py once first
+  enabled: true
+  model_file: gfpgan_1.4.onnx
+  weight: 0.5               # 1 = fully restored, 0 = off; 0.8 looked plastic, 0.5 keeps natural skin texture
+  min_face_size: 128        # only restore faces at least this wide (px); smaller ones gain little
+  providers: [CPUExecutionProvider]   # CoreML was slower and less accurate in testing
+orchestrator:
+  enabled: true
+  check_identity: true            # ArcFace check of every swapped face (about 30 ms each)
+  min_identity_similarity: 0.35   # below this, a face is retried, then left original
+  max_retries: 1                  # 1 retry: smoothed landmarks first, then raw
+  math_qc: true                   # head pose + template fit of every swapped face (maths engine)
+  max_template_rmse: 13.0         # maths-engine gate: landmarks fitting the template worse than this are not swapped
+  max_abs_pitch_deg: 90.0         # maths-engine gate: physically impossible head pitch means broken landmarks
+  max_abs_roll_deg: 100.0         # maths-engine gate: an upside-down face means broken landmarks
+appearance:                       # beyond the face: shirt colour and hair greying from the reference (SegFormer-B2 clothes)
+  enabled: false                  # turn on with --match-appearance; needs models/segformer_b2_clothes
+  model_dir: segformer_b2_clothes # NVIDIA SegFormer licence, non-commercial
+  shirt: true
+  hair: true
+  hair_amount: 0.10               # greying on top of the head (0..1)
+  temple_amount: 0.50             # greying at the sides / temples (0..1)
+  hair_brown: 0.7                 # tint the actor's black hair to the reference's dark brown (0 = off)
+  shirt_brightness_gain: 1.2      # the reference shirt is brighter than the one in the video (1.5 looked painted)
+  shirt_saturation_scale: 0.8     # below 1 tones the red down so it reads as fabric, not paint
+  skin_gain: 1.5                  # fairer skin like the reference: face, ears, neck lightened (shading kept); 1 = off
+face_mapping:                     # facial object maps (custom_frontier_model) inside the swap; --face-mapping
+  enabled: false                  # supervise each swapped face, revert broken ones, measure expression kept,
+                                  # grey hair by 3D head position, protect mapped skin from the shirt recolour

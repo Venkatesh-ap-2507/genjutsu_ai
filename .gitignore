@@ -33,3 +33,6 @@ runs/
 *.mkv
 
 !**/.gitkeep
+
+# Experiment results and machine info (not code)
+experiments/

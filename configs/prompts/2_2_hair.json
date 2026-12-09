@@ -1,0 +1,14 @@
+{
+ "_note": "SAM 2 prompts for the man's own hair where his face is turned away or turning fast in '2 2.mp4' (no face map there), so his hair gets the reference's brown, salt-and-pepper colour in every shot (--hair-masks). Label 1 = his hair, 0 = his ear, beard, face, shirt, the wall, the woman.",
+ "shots": [
+  {"start": 0, "end": 94, "prompts": [
+   {"frame": 70, "points": [[940, 50], [1030, 60], [980, 120], [1005, 230], [1000, 400], [850, 250], [560, 200]], "labels": [1, 1, 1, 0, 0, 0, 0]},
+   {"frame": 94, "points": [[900, 80], [1000, 60], [960, 160], [985, 260], [990, 400], [800, 260], [620, 200]], "labels": [1, 1, 1, 0, 0, 0, 0]}]},
+  {"start": 320, "end": 362, "prompts": [
+   {"frame": 320, "points": [[900, 150], [1000, 250], [1040, 400], [720, 540], [1000, 800], [600, 400]], "labels": [1, 1, 1, 0, 0, 0]},
+   {"frame": 341, "points": [[950, 200], [1030, 350], [900, 350], [900, 650], [1000, 880], [650, 400]], "labels": [1, 1, 1, 0, 0, 0]},
+   {"frame": 362, "points": [[900, 150], [1000, 300], [950, 450], [720, 580], [1000, 880], [580, 400]], "labels": [1, 1, 1, 0, 0, 0]}]},
+  {"start": 330, "end": 338, "prompts": [
+   {"frame": 335, "points": [[800, 150], [950, 100], [1050, 200], [850, 500], [560, 400], [520, 300]], "labels": [1, 1, 1, 0, 0, 0]}]}
+ ]
+}

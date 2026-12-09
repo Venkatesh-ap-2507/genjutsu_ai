@@ -1,0 +1,34 @@
+# Next step up, 25.7M params (estimator). 20000 steps x 16384 tokens = 328M tokens,
+# about 0.7 passes over the full set; estimated 4.4 h on the M5. Trains on the full
+# TinyStories train set. Prepare it first (about 2 GB download):
+#   ../.venv/bin/python scripts/prepare_tinystories.py --variant full
+# Validation uses the same held-out stories as tiny.yaml, so compare the two
+# models in bits per byte (scripts/eval_lm.py --data data/text/tinystories_full).
+data:
+  dir: data/text/tinystories_full
+  vocab_size: 4096
+model:
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  n_kv_heads: 4
+  max_seq_len: 512
+  dropout: 0.0
+train:
+  batch_size: 16
+  seq_len: 512
+  grad_accum: 2
+  max_steps: 20000
+  lr: 0.001
+  min_lr: 0.0001
+  warmup_steps: 500
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 500
+  eval_batches: 40
+  log_interval: 50
+  ckpt_interval: 1000
+  device: auto
+  dtype: bfloat16
+  seed: 1337
+  compile: true             # about 2.8x faster on the M5 (measured on tiny: 30k -> 83k tokens/s)

@@ -1,0 +1,30 @@
+# Prototype LM, sized for an Apple M5 (16 GB unified memory). About 5.5M params (measured: 5,475,584).
+# A research smoke model: it learns simple English on TinyStories, nothing more.
+data:
+  dir: data/text/tinystories
+  vocab_size: 4096          # must match scripts/prepare_tinystories.py --vocab
+model:
+  d_model: 256
+  n_layers: 6
+  n_heads: 8
+  n_kv_heads: 4             # grouped-query attention, 2 query heads per KV head
+  max_seq_len: 256
+  dropout: 0.1             # small dataset (4.55M tokens): regularise
+train:
+  batch_size: 32
+  seq_len: 256
+  grad_accum: 1
+  max_steps: 2000           # 2000 x 32 x 256 = 16.4M tokens, about 3.6 passes over the train split
+  lr: 0.002
+  min_lr: 0.0002
+  warmup_steps: 200
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 250
+  eval_batches: 20
+  log_interval: 50
+  ckpt_interval: 500
+  device: auto
+  dtype: bfloat16
+  seed: 1337
+  compile: true             # about 2.8x faster on the M5 (measured: 30k -> 83k tokens/s on tiny)

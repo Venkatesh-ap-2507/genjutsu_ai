@@ -1,0 +1,10 @@
+{
+ "_note": "SAM 2 prompts for the man's own ear skin in the over-the-shoulder shots of '2 2.mp4' (frames 0-94 and 193-278), the skin colour used when his beard is cleaned there (--skin-masks). Label 1 = ear, 0 = beard, hair, shirt, earring area.",
+ "shots": [
+  {"start": 0, "end": 94, "prompts": [
+   {"frame": 70, "points": [[1005, 230], [1015, 270], [1000, 400], [950, 150], [1000, 650]], "labels": [1, 1, 0, 0, 0]},
+   {"frame": 94, "points": [[985, 260], [990, 230], [990, 400], [940, 150], [1000, 650]], "labels": [1, 1, 0, 0, 0]}]},
+  {"start": 193, "end": 278, "prompts": [
+   {"frame": 193, "points": [[745, 120], [740, 80], [700, 280], [820, 600], [700, 30]], "labels": [1, 1, 0, 0, 0]}]}
+ ]
+}
