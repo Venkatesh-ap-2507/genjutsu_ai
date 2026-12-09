@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Model weights (large; licences do not allow redistribution). See HOW_TO_RUN.md to download.
+models/*
+!models/.gitkeep
+
+# Media, data and generated output (large, and may show real people)
+data/input/*
+data/output/*
+data/raw/
+data/text/
+outputs/*
+!outputs/.gitkeep
+runs/
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+!**/.gitkeep
